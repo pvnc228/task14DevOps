@@ -1,0 +1,21 @@
+services:
+  jenkins:
+    build: ./jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - ./jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - dind
+    environment:
+      - DOCKER_HOST=tcp://dind:2375
+
+  dind:
+    build: ./dind
+    privileged: true
+    volumes:
+      - ./dind_data:/var/lib/docker
+    environment:
+      - DOCKER_TLS_CERTDIR=""
